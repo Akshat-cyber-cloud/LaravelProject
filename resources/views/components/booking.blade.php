@@ -1,4 +1,4 @@
-<section class="booking-section">
+<section class="booking-section" id="booking">
     <div class="container">
         
         <!-- Pinned Board Booking Card -->
@@ -11,6 +11,12 @@
                 <div class="booking-content-left">
                     <h2 class="booking-title">Let's have a<br><span class="booking-title-outline">30-min</span> call</h2>
                     <p class="booking-subtitle">I'll create a website that fulfills your <span class="highlight-text">business goals</span>.</p>
+                    <div class="booking-action">
+                        <a href="{{ route('login') }}" class="btn-booking-cta">
+                            <i data-lucide="calendar" class="cta-calendar-icon"></i>
+                            Book a demo call
+                        </a>
+                    </div>
                 </div>
                 
                 <!-- Right Side: Staggered Bento Pillars -->

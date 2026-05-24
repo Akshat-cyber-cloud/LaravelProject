@@ -48,6 +48,10 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/network/accept/{request}', [\App\Http\Controllers\NetworkController::class, 'acceptInvite'])->name('network.accept');
         Route::post('/network/reject/{request}', [\App\Http\Controllers\NetworkController::class, 'rejectInvite'])->name('network.reject');
         Route::post('/network/message', [\App\Http\Controllers\NetworkController::class, 'sendMessage'])->name('network.message');
+
+        // XP Shop Routes
+        Route::post('/shop/purchase', [\App\Http\Controllers\ShopController::class, 'purchaseTheme'])->name('shop.purchase');
+        Route::post('/shop/activate', [\App\Http\Controllers\ShopController::class, 'activateTheme'])->name('shop.activate');
     });
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

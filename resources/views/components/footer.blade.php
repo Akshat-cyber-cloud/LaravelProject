@@ -20,9 +20,9 @@
             <div class="footer-links-col">
                 <h4 class="footer-subheading">Features</h4>
                 <ul class="footer-list">
-                    <li><a href="#">Subscription Management</a></li>
-                    <li><a href="#">Custom checkout</a></li>
-                    <li><a href="#">Campaign strategy</a></li>
+                    <li><a href="#features">Early Identification</a></li>
+                    <li><a href="#booking">Tailored Remedial Plans</a></li>
+                    <li><a href="#trust">Capacity Building</a></li>
                 </ul>
             </div>
 
@@ -30,9 +30,9 @@
             <div class="footer-links-col">
                 <h4 class="footer-subheading">Explore</h4>
                 <ul class="footer-list">
-                    <li><a href="#">Features</a></li>
-                    <li><a href="#">Pricing</a></li>
-                    <li><a href="#">Calculator</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#booking">Pricing</a></li>
+                    <li><a href="#community">Community</a></li>
                 </ul>
             </div>
 

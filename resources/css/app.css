@@ -5565,4 +5565,250 @@ body.loading-locked {
     }
 }
 
+/* ============================================
+   CUSTOM XP THEMES & TRANSITIONS
+   ============================================ */
+
+.db-body {
+    transition: background-color 0.4s ease, color 0.4s ease, background-image 0.4s ease !important;
+}
+.db-sidebar {
+    transition: background-color 0.4s ease, box-shadow 0.4s ease !important;
+}
+
+/* ── Default theme ── */
+.theme-default {
+    background-color: #FAF4EB !important;
+}
+
+/* ── Sakura Night (Deep Velvet Dark Cherry & Pink) ── */
+.theme-sakura {
+    background-color: #160D19 !important;
+    background-image: radial-gradient(circle at 10% 20%, rgba(68, 30, 71, 0.3) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 40%) !important;
+    color: #FBCFE8 !important;
+}
+.theme-sakura .db-sidebar {
+    background-color: #261229 !important;
+}
+.theme-sakura .db-search-input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #FBCFE8 !important;
+}
+.theme-sakura .db-search-input::placeholder {
+    color: rgba(251, 207, 232, 0.4) !important;
+}
+.theme-sakura .db-logo-text, 
+.theme-sakura .db-search-icon {
+    color: #EC4899 !important;
+}
+.theme-sakura .db-logo-mark span {
+    background: #F472B6 !important;
+}
+.theme-sakura .db-user-name-pill {
+    color: #FBCFE8 !important;
+}
+.theme-sakura .db-user-pill {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.theme-sakura .db-streak-capsule {
+    background: rgba(236, 72, 153, 0.15) !important;
+    border-color: rgba(236, 72, 153, 0.2) !important;
+    color: #EC4899 !important;
+}
+.theme-sakura .db-streak-capsule svg {
+    fill: #EC4899 !important;
+    color: #EC4899 !important;
+}
+.theme-sakura .db-section-title {
+    color: #EC4899 !important;
+}
+.theme-sakura .db-widget {
+    background: rgba(38, 18, 41, 0.5) !important;
+    border: 1px solid rgba(236, 72, 153, 0.1) !important;
+    color: #FBCFE8 !important;
+}
+.theme-sakura .db-widget-title {
+    color: #EC4899 !important;
+}
+.theme-sakura .db-update-item span {
+    color: #FBCFE8 !important;
+}
+.theme-sakura .db-see-all {
+    color: #EC4899 !important;
+}
+.theme-sakura .db-task-card {
+    background: rgba(38, 18, 41, 0.3) !important;
+    border-color: rgba(236, 72, 153, 0.1) !important;
+}
+.theme-sakura .db-task-name {
+    color: #FBCFE8 !important;
+}
+.theme-sakura .db-task-points {
+    color: #EC4899 !important;
+}
+.theme-sakura .db-task-points svg {
+    color: #EC4899 !important;
+}
+
+/* ── Forest Zen (Sage Green & Cream) ── */
+.theme-forest {
+    background-color: #E2E7DE !important;
+    background-image: radial-gradient(circle at 10% 20%, rgba(78, 110, 88, 0.08) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(142, 186, 157, 0.08) 0%, transparent 40%) !important;
+    color: #223026 !important;
+}
+.theme-forest .db-sidebar {
+    background-color: #24352A !important;
+}
+.theme-forest .db-search-input {
+    background: #ffffff !important;
+    border-color: rgba(78, 110, 88, 0.15) !important;
+    color: #223026 !important;
+}
+.theme-forest .db-search-input::placeholder {
+    color: rgba(34, 48, 38, 0.5) !important;
+}
+.theme-forest .db-logo-text, 
+.theme-forest .db-search-icon {
+    color: #4E6E58 !important;
+}
+.theme-forest .db-logo-mark span {
+    background: #8EBA9D !important;
+}
+.theme-forest .db-user-name-pill {
+    color: #223026 !important;
+}
+.theme-forest .db-user-pill {
+    background: #ffffff !important;
+    border-color: rgba(78, 110, 88, 0.15) !important;
+}
+.theme-forest .db-streak-capsule {
+    background: #E8F5E9 !important;
+    border-color: #C8E6C9 !important;
+    color: #2E7D32 !important;
+}
+.theme-forest .db-streak-capsule svg {
+    fill: #2E7D32 !important;
+    color: #2E7D32 !important;
+}
+.theme-forest .db-section-title {
+    color: #223026 !important;
+}
+.theme-forest .db-widget {
+    background: #ffffff !important;
+    border: 1px solid rgba(78, 110, 88, 0.15) !important;
+    color: #223026 !important;
+}
+.theme-forest .db-widget-title {
+    color: #4E6E58 !important;
+}
+.theme-forest .db-update-item span {
+    color: #223026 !important;
+}
+.theme-forest .db-see-all {
+    color: #4E6E58 !important;
+}
+.theme-forest .db-task-card {
+    background: #ffffff !important;
+    border-color: rgba(78, 110, 88, 0.1) !important;
+}
+.theme-forest .db-task-name {
+    color: #223026 !important;
+}
+.theme-forest .db-task-points {
+    color: #4E6E58 !important;
+}
+.theme-forest .db-task-points svg {
+    color: #4E6E58 !important;
+}
+
+/* ── Cyberpunk Focus (Neon Violet & Electric Cyan) ── */
+.theme-cyberpunk {
+    background-color: #06010F !important;
+    background-image: radial-gradient(circle at 10% 20%, rgba(26, 11, 46, 0.5) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.06) 0%, transparent 40%) !important;
+    color: #C0E0FF !important;
+}
+.theme-cyberpunk .db-sidebar {
+    background-color: #0E041A !important;
+    box-shadow: 0 10px 40px rgba(0,242,254,0.05) !important;
+}
+.theme-cyberpunk .db-search-input {
+    background: rgba(0, 242, 254, 0.04) !important;
+    border-color: rgba(0, 242, 254, 0.2) !important;
+    color: #00F2FE !important;
+}
+.theme-cyberpunk .db-search-input::placeholder {
+    color: rgba(0, 242, 254, 0.4) !important;
+}
+.theme-cyberpunk .db-logo-text, 
+.theme-cyberpunk .db-search-icon {
+    color: #00F2FE !important;
+    text-shadow: 0 0 8px rgba(0,242,254,0.3) !important;
+}
+.theme-cyberpunk .db-logo-mark span {
+    background: #FF007F !important;
+    box-shadow: 0 0 10px #FF007F !important;
+}
+.theme-cyberpunk .db-user-name-pill {
+    color: #C0E0FF !important;
+}
+.theme-cyberpunk .db-user-pill {
+    background: rgba(0, 242, 254, 0.04) !important;
+    border-color: rgba(0, 242, 254, 0.2) !important;
+}
+.theme-cyberpunk .db-streak-capsule {
+    background: rgba(255, 0, 127, 0.15) !important;
+    border-color: rgba(255, 0, 127, 0.2) !important;
+    color: #FF007F !important;
+}
+.theme-cyberpunk .db-streak-capsule svg {
+    fill: #FF007F !important;
+    color: #FF007F !important;
+}
+.theme-cyberpunk .db-section-title {
+    color: #00F2FE !important;
+}
+.theme-cyberpunk .db-widget {
+    background: rgba(14, 4, 26, 0.7) !important;
+    border: 1px solid rgba(0, 242, 254, 0.15) !important;
+    color: #C0E0FF !important;
+}
+.theme-cyberpunk .db-widget-title {
+    color: #00F2FE !important;
+}
+.theme-cyberpunk .db-update-item span {
+    color: #C0E0FF !important;
+}
+.theme-cyberpunk .db-see-all {
+    color: #00F2FE !important;
+}
+.theme-cyberpunk .db-task-card {
+    background: rgba(14, 4, 26, 0.4) !important;
+    border-color: rgba(0, 242, 254, 0.1) !important;
+}
+.theme-cyberpunk .db-task-name {
+    color: #C0E0FF !important;
+}
+.theme-cyberpunk .db-task-points {
+    color: #00F2FE !important;
+}
+.theme-cyberpunk .db-task-points svg {
+    color: #00F2FE !important;
+}
+
+/* Confetti overlay */
+#theme-celebration-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10000;
+}
+
 

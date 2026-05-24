@@ -99,7 +99,7 @@
                 Efficiently manage remedial teaching strategies and boost student capacity with data-driven insights.
             </p>
             
-            <a href="#" class="btn-primary">
+            <a href="#booking" class="btn-primary">
                 Get free demo
             </a>
         </div>

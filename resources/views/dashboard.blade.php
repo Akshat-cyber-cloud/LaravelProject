@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="db-body">
+<body class="db-body theme-{{ auth()->user()->active_theme ?? 'default' }}">
 
 <div class="db-shell">
 
@@ -273,7 +273,7 @@
                             @if(auth()->user()->role === 'mentor')
                                 You're shaping the future of 120+ students!
                             @else
-                                You have <strong>{{ auth()->user()->xp ?? 0 }} XP</strong>. Keep studying to reach the next level!
+                                You have <strong id="user-xp-display">{{ auth()->user()->xp ?? 0 }} XP</strong>. Keep studying to reach the next level!
                             @endif
                         </p>
                         @if(auth()->user()->role !== 'mentor')
@@ -375,6 +375,59 @@
                         }
                     </script>
 
+                    <!-- XP Shop Widget -->
+                    <div class="db-widget" style="padding: 24px; border-radius: 24px; border: none; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0,0,0,0.04); margin-bottom: 24px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                            <h4 class="db-widget-title" style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 800; color: #111827;">Theme Shop</h4>
+                            <span style="font-size: 0.72rem; color: #4F46E5; font-weight: 700; background: #EEF2F6; padding: 4px 10px; border-radius: 20px; display: flex; align-items: center; gap: 4px;">
+                                🪙 <span id="shop-xp-balance">{{ auth()->user()->xp ?? 0 }}</span> XP
+                            </span>
+                        </div>
+
+                        <!-- Themes Row -->
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            @php
+                                $unlockedThemes = auth()->user()->unlocked_themes ?? ['default'];
+                                if (!is_array($unlockedThemes)) {
+                                    $unlockedThemes = ['default'];
+                                }
+                                $activeTheme = auth()->user()->active_theme ?? 'default';
+
+                                $shopThemes = [
+                                    'default' => ['name' => 'Default Class', 'cost' => 0, 'gradient' => 'linear-gradient(135deg, #FAF4EB 0%, #E2E8F0 100%)', 'badge' => 'Classic'],
+                                    'sakura' => ['name' => 'Sakura Night', 'cost' => 200, 'gradient' => 'linear-gradient(135deg, #261229 0%, #EC4899 100%)', 'badge' => 'Velvet'],
+                                    'forest' => ['name' => 'Forest Zen', 'cost' => 400, 'gradient' => 'linear-gradient(135deg, #24352A 0%, #8EBA9D 100%)', 'badge' => 'Sage'],
+                                    'cyberpunk' => ['name' => 'Cyberpunk Focus', 'cost' => 600, 'gradient' => 'linear-gradient(135deg, #0E041A 0%, #00F2FE 100%)', 'badge' => 'Neon'],
+                                ];
+                            @endphp
+
+                            @foreach($shopThemes as $key => $theme)
+                            <div class="shop-theme-card" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px; background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); transition: all 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.04)'" onmouseout="this.style.background='rgba(0,0,0,0.02)'">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <!-- Preview Circle -->
+                                    <div style="width: 28px; height: 28px; border-radius: 50%; background: {{ $theme['gradient'] }}; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-shrink: 0;"></div>
+                                    <div style="display: flex; flex-direction: column;">
+                                        <span style="font-size: 0.85rem; font-weight: 700; color: #111827; line-height: 1.2;">{{ $theme['name'] }}</span>
+                                        <span style="font-size: 0.68rem; color: #64748B; font-weight: 500;">{{ $theme['badge'] }}</span>
+                                    </div>
+                                </div>
+
+                                <div id="theme-btn-container-{{ $key }}">
+                                    @if($activeTheme === $key)
+                                        <span style="font-size: 0.72rem; color: #059669; background: #ECFDF5; padding: 6px 14px; border-radius: 100px; font-weight: 800; border: 1px solid #A7F3D0;">Active</span>
+                                    @elseif(in_array($key, $unlockedThemes))
+                                        <button onclick="activateTheme('{{ $key }}')" style="background: #111827; color: #fff; border: none; padding: 6px 14px; border-radius: 100px; font-weight: 800; font-size: 0.72rem; cursor: pointer; transition: transform 0.1s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Apply</button>
+                                    @else
+                                        <button onclick="purchaseTheme('{{ $key }}', {{ $theme['cost'] }})" style="background: #4F46E5; color: #fff; border: none; padding: 6px 14px; border-radius: 100px; font-weight: 800; font-size: 0.72rem; cursor: pointer; transition: transform 0.1s; display: flex; align-items: center; gap: 4px;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                                            <span>🔓</span> {{ $theme['cost'] }} XP
+                                        </button>
+                                    @endif
+                                </div>
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+
                     <!-- Recent Updates -->
                     <div class="db-widget">
                         <h4 class="db-widget-title">Recent Updates</h4>
@@ -464,7 +517,163 @@ document.addEventListener('click', function() {
 bellDropdown?.addEventListener('click', function(e) {
     e.stopPropagation();
 });
+
+// Shop Theme management
+window.unlockedThemesState = {!! json_encode($unlockedThemes) !!};
+
+function triggerConfetti() {
+    const canvas = document.getElementById('theme-celebration-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const colors = ['#FF007F', '#00F2FE', '#EC4899', '#4F46E5', '#10B981', '#F59E0B'];
+
+    for (let i = 0; i < 150; i++) {
+        particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            radius: Math.random() * 6 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vx: (Math.random() - 0.5) * 15,
+            vy: (Math.random() - 0.7) * 20 - 5,
+            alpha: 1,
+            decay: Math.random() * 0.015 + 0.01
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+            if (p.alpha > 0) {
+                active = true;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.5; // gravity
+                p.alpha -= p.decay;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        });
+
+        if (active) {
+            requestAnimationFrame(animate);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    animate();
+}
+
+function purchaseTheme(themeKey, cost) {
+    if (!confirm(`Unlock this custom dashboard theme for ${cost} XP?`)) {
+        return;
+    }
+
+    fetch('{{ route('shop.purchase') }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+        },
+        body: JSON.stringify({ theme: themeKey })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            // Celebrate!
+            triggerConfetti();
+            
+            // Switch body classes instantly
+            document.body.className = 'db-body theme-' + themeKey;
+
+            // Update user XP display
+            const xpDisplay = document.getElementById('user-xp-display');
+            if (xpDisplay) xpDisplay.innerHTML = data.xp + ' XP';
+            
+            const shopXpBalance = document.getElementById('shop-xp-balance');
+            if (shopXpBalance) shopXpBalance.innerText = data.xp;
+
+            // Update buttons dynamically
+            updateShopButtons(themeKey, data.unlocked_themes);
+        } else {
+            alert(data.message || 'Failed to purchase theme');
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert('An error occurred during transaction.');
+    });
+}
+
+function activateTheme(themeKey) {
+    fetch('{{ route('shop.activate') }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+        },
+        body: JSON.stringify({ theme: themeKey })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            // Switch body classes instantly
+            document.body.className = 'db-body theme-' + themeKey;
+
+            // Update buttons dynamically
+            updateShopButtons(themeKey, null);
+        } else {
+            alert(data.message || 'Failed to activate theme');
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert('An error occurred during activation.');
+    });
+}
+
+function updateShopButtons(activeTheme, unlockedList) {
+    const themes = {
+        'default': { name: 'Default Class', cost: 0 },
+        'sakura': { name: 'Sakura Night', cost: 200 },
+        'forest': { name: 'Forest Zen', cost: 400 },
+        'cyberpunk': { name: 'Cyberpunk Focus', cost: 600 }
+    };
+
+    if (unlockedList) {
+        window.unlockedThemesState = unlockedList;
+    }
+
+    Object.keys(themes).forEach(key => {
+        const container = document.getElementById('theme-btn-container-' + key);
+        if (!container) return;
+
+        if (activeTheme === key) {
+            container.innerHTML = `<span style="font-size: 0.72rem; color: #059669; background: #ECFDF5; padding: 6px 14px; border-radius: 100px; font-weight: 800; border: 1px solid #A7F3D0;">Active</span>`;
+        } else if (window.unlockedThemesState.includes(key)) {
+            container.innerHTML = `<button onclick="activateTheme('${key}')" style="background: #111827; color: #fff; border: none; padding: 6px 14px; border-radius: 100px; font-weight: 800; font-size: 0.72rem; cursor: pointer; transition: transform 0.1s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Apply</button>`;
+        } else {
+            container.innerHTML = `<button onclick="purchaseTheme('${key}', ${themes[key].cost})" style="background: #4F46E5; color: #fff; border: none; padding: 6px 14px; border-radius: 100px; font-weight: 800; font-size: 0.72rem; cursor: pointer; transition: transform 0.1s; display: flex; align-items: center; gap: 4px;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"><span>🔓</span> ${themes[key].cost} XP</button>`;
+        }
+    });
+}
 </script>
+
+<canvas id="theme-celebration-canvas"></canvas>
 
 </body>
 </html>

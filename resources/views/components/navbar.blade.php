@@ -9,10 +9,10 @@
         </a>
         
         <div class="nav-links">
-            <a href="#">Features</a>
-            <a href="#">Solutions</a>
-            <a href="#">Resources</a>
-            <a href="#">Pricing</a>
+            <a href="#features">Features</a>
+            <a href="#trust">Solutions</a>
+            <a href="#community">Resources</a>
+            <a href="#booking">Pricing</a>
         </div>
         
         <div class="nav-actions">

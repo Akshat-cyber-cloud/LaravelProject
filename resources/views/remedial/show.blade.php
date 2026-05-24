@@ -680,7 +680,7 @@
         }
     </style>
 </head>
-<body class="db-body">
+<body class="db-body theme-{{ auth()->user()->active_theme ?? 'default' }}">
 
 @php
     $totalSteps = isset($activePath) && isset($activePath->path_data['remedial_steps']) 
@@ -748,7 +748,14 @@
                 <input type="text" placeholder="Search study plans, resources..." class="db-search-input" id="db-search">
             </div>
 
-            <div class="db-header-right">
+            <div class="db-header-right" style="display: flex; align-items: center; gap: 16px;">
+                <!-- Dynamic Gamification Status Pill -->
+                <div class="db-gamify-pill" style="display: flex; align-items: center; gap: 8px; background: #EEF2F6; border: 1px solid #E2E8F0; padding: 6px 14px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; color: #1e293b;">
+                    <span>🎓 Level <strong id="header-user-level">{{ auth()->user()->level ?? 1 }}</strong></span>
+                    <span style="color: #94a3b8;">|</span>
+                    <span style="color: #4F46E5;"><span id="header-user-xp">{{ auth()->user()->xp ?? 0 }}</span> XP</span>
+                </div>
+                
                 <div class="db-user-pill">
                     <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=4F46E5&color=fff&size=36" alt="{{ auth()->user()->name }}" class="db-user-avatar">
                     <span class="db-user-name-pill">{{ auth()->user()->name }}</span>
@@ -858,7 +865,7 @@
                                         <button 
                                             class="{{ $isStepCompleted ? 'btn-launch-canvas btn-launch-canvas-completed' : 'btn-launch-canvas' }}" 
                                             id="btn-launch-{{ $step['id'] }}"
-                                            onclick="openStudyCanvas('{{ $step['id'] }}', '{{ addslashes($step['day']) }}', '{{ addslashes($step['title']) }}', '{{ addslashes($step['description']) }}', '{{ $step['resource_type'] }}', '{{ addslashes($step['resource_url'] ?? '') }}')"
+                                            onclick="openStudyCanvas('{{ $step['id'] }}', '{{ addslashes($step['day']) }}', '{{ addslashes($step['title']) }}', '{{ addslashes($step['description']) }}', '{{ $step['resource_type'] }}', '{{ addslashes($step['resource_url'] ?? '') }}', '{{ addslashes(json_encode($step['quiz_questions'] ?? [])) }}')"
                                         >
                                             <span class="btn-text-content">
                                                 @if($isStepCompleted)
@@ -1419,7 +1426,7 @@ console.log("Success! Final Sum = " + sum);</textarea>
         ]
     };
 
-    function openStudyCanvas(stepId, day, title, description, resourceType, resourceUrl) {
+    function openStudyCanvas(stepId, day, title, description, resourceType, resourceUrl, questionsJson) {
         // Prevent click bubbling
         event?.stopPropagation();
         event?.preventDefault();
@@ -1462,11 +1469,33 @@ console.log("Success! Final Sum = " + sum);</textarea>
             if (audioPlaying) toggleAudioPodcast();
         }
 
+        // Parse questions from db
+        let rawQuestions = [];
+        if (questionsJson) {
+            try {
+                rawQuestions = JSON.parse(questionsJson);
+            } catch (e) {
+                console.error("Failed to parse dynamic quiz questions:", e);
+            }
+        }
+
+        // Standardize questions format
+        let questions = [];
+        if (rawQuestions && rawQuestions.length > 0) {
+            rawQuestions.forEach(q => {
+                questions.push({
+                    q: q.q || q.question_text,
+                    options: q.options,
+                    correct: q.correct !== undefined ? q.correct : q.correct_option
+                });
+            });
+        } else {
+            const dayKey = day.toLowerCase().replace(' ', '_');
+            questions = stepQuestions[dayKey] || stepQuestions['day_1'];
+        }
+
         // Inject dynamic mastery questions for the current step
-        const dayKey = day.toLowerCase().replace(' ', '_');
-        const questions = stepQuestions[dayKey] || stepQuestions['day_1'];
         let qHtml = '';
-        
         questions.forEach((q, qIdx) => {
             qHtml += `
                 <div class="sc-quiz-question-block" data-q-idx="${qIdx}" data-correct="${q.correct}">
@@ -1731,6 +1760,19 @@ console.log("Success! Final Sum = " + sum);</textarea>
                     document.getElementById('progress-text').innerText = `${data.completed_steps.length} / {{ $totalSteps }} Steps Completed`;
                     document.getElementById('progress-percent').innerText = `${data.progress}%`;
                     document.getElementById('progress-bar-fill').style.width = `${data.progress}%`;
+
+                    // Update header Level and XP
+                    const levelElem = document.getElementById('header-user-level');
+                    const xpElem = document.getElementById('header-user-xp');
+                    if (levelElem) levelElem.innerText = data.level;
+                    if (xpElem) xpElem.innerText = data.xp;
+
+                    // Level Up alert
+                    if (data.level_up_occurred) {
+                        setTimeout(() => {
+                            alert(`🌟 LEVEL UP! You reached Level ${data.level}! Keep it up! 🎉`);
+                        }, 500);
+                    }
                     
                     // Alert of mastery
                     setTimeout(() => {

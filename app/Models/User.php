@@ -37,6 +37,8 @@ class User extends Authenticatable
         'streak',
         'level',
         'last_active_at',
+        'active_theme',
+        'unlocked_themes',
     ];
 
     /**
@@ -59,6 +61,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'unlocked_themes' => 'array',
         ];
     }
 

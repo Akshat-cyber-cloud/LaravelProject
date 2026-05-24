@@ -1,4 +1,4 @@
-<section class="features-section">
+<section class="features-section" id="features">
     <div class="container">
         <div class="features-header">
             <h2 class="section-title">A complete toolkit for remedial education</h2>
@@ -102,7 +102,7 @@
                 <div class="f-content text-bottom cta-content">
                     <h3 class="text-white">Get the platform</h3>
                     <p class="text-white opacity-80 mb-4">Start transforming your educational approach today.</p>
-                    <button class="btn btn-white w-fit">Get the template</button>
+                    <a href="#booking" class="btn btn-white w-fit">Get the template</a>
                 </div>
             </div>
         </div>

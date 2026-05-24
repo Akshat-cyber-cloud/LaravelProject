@@ -82,28 +82,54 @@ class RemedialPathController extends Controller
         }
 
         $completedSteps = $activePath->completed_steps ?? [];
+        $xpReward = 15;
+        $levelUpOccurred = false;
+        $oldLevel = $user->level ?? 1;
 
         if (in_array($stepId, $completedSteps)) {
             // Toggle off (mark as incomplete)
             $completedSteps = array_values(array_diff($completedSteps, [$stepId]));
             $isComplete = false;
 
+            // Deduct XP
+            $user->xp = max(0, ($user->xp ?? 0) - $xpReward);
+
             StudentActivity::create([
                 'user_id' => $user->id,
                 'type' => 'remedial_step_undone',
-                'description' => "Marked step '{$stepId}' as incomplete in learning path.",
+                'description' => "Marked step '{$stepId}' as incomplete in learning path. (-{$xpReward} XP)",
             ]);
         } else {
             // Toggle on (mark as complete)
             $completedSteps[] = $stepId;
             $isComplete = true;
 
+            // Reward XP
+            $user->xp = ($user->xp ?? 0) + $xpReward;
+
             StudentActivity::create([
                 'user_id' => $user->id,
                 'type' => 'remedial_step_done',
-                'description' => "Marked step '{$stepId}' as completed in learning path.",
+                'description' => "Marked step '{$stepId}' as completed in learning path. (+{$xpReward} XP)",
             ]);
         }
+
+        // Recalculate Level
+        $newLevel = floor(($user->xp ?? 0) / 100) + 1;
+        if ($newLevel != $oldLevel) {
+            $user->level = $newLevel;
+            $levelUpOccurred = ($newLevel > $oldLevel);
+            
+            if ($levelUpOccurred) {
+                StudentActivity::create([
+                    'user_id' => $user->id,
+                    'type' => 'level_up',
+                    'description' => "🌟 Leveled up to Level {$newLevel}! Keep it up!",
+                ]);
+            }
+        }
+        
+        $user->save();
 
         $activePath->update([
             'completed_steps' => $completedSteps,
@@ -119,6 +145,9 @@ class RemedialPathController extends Controller
             'is_completed' => $isComplete,
             'completed_steps' => $completedSteps,
             'progress' => $progress,
+            'xp' => $user->xp,
+            'level' => $user->level,
+            'level_up_occurred' => $levelUpOccurred,
         ]);
     }
 }
